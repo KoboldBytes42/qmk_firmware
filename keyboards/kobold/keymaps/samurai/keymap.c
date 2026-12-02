@@ -25,10 +25,12 @@
 const uint16_t PROGMEM combo_ae[] = {KC_A, KC_E, COMBO_END};
 const uint16_t PROGMEM combo_ue[] = {KC_U, KC_E, COMBO_END};
 const uint16_t PROGMEM combo_oe[] = {KC_O, KC_E, COMBO_END};
+const uint16_t PROGMEM combo_se[] = {KC_S, KC_E, COMBO_END};
 combo_t key_combos[] = {
     COMBO(combo_ae, RALT(KC_Q)),  // for ä
     COMBO(combo_ue, RALT(KC_Y)), // for ü
     COMBO(combo_oe, RALT(KC_P)), // for ü
+    COMBO(combo_se, RALT(KC_S)), // for ß
 };
 */
 
@@ -37,16 +39,19 @@ enum combo_events {
   UML_AE,
   UML_UE,
   UML_OE,
+  UML_SE,
 };
 
 const uint16_t PROGMEM combo_ae[] = {KC_A, KC_E, COMBO_END};
 const uint16_t PROGMEM combo_ue[] = {KC_U, KC_E, COMBO_END};
 const uint16_t PROGMEM combo_oe[] = {KC_O, KC_E, COMBO_END};
+const uint16_t PROGMEM combo_se[] = {KC_S, KC_E, COMBO_END};
 
 combo_t key_combos[] = {
   [UML_AE] = COMBO_ACTION(combo_ae),
   [UML_UE] = COMBO_ACTION(combo_ue),
   [UML_OE] = COMBO_ACTION(combo_oe),
+  [UML_SE] = COMBO_ACTION(combo_se),
 };
 /* COMBO_ACTION(x) is same as COMBO(x, KC_NO) */
 
@@ -70,6 +75,11 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
     case UML_OE:
       if (pressed) {
         tap_code16(RALT(KC_P));
+      }
+      break;
+    case UML_SE:
+      if (pressed) {
+        tap_code16(RALT(KC_S));
       }
       break;
   }

@@ -66,6 +66,9 @@ static void print_status_narrow(void) {
         case UNICODE_MODE_WINCOMPOSE:
             oled_write_ln_P(PSTR("WinC"), false);
             break;
+        case UNICODE_MODE_LINUX:
+            oled_write_ln_P(PSTR("Linux"), false);
+            break;
         default:
             oled_write_ln_P(PSTR("Undef"), false);
     }

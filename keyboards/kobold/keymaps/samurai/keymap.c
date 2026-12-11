@@ -55,33 +55,24 @@ combo_t key_combos[] = {
 };
 /* COMBO_ACTION(x) is same as COMBO(x, KC_NO) */
 
+// On Linux (IBus: Ctrl+Shift+U) and macOS (Unicode Hex Input) send real unicode,
+// otherwise fall back to AltGr on a US-International layout (Windows).
+static void send_umlaut(uint32_t code_point, uint16_t altgr_key) {
+  uint8_t mode = get_unicode_input_mode();
+  if (mode == UNICODE_MODE_LINUX || mode == UNICODE_MODE_MACOS) {
+    register_unicode(code_point);
+  } else {
+    tap_code16(RALT(altgr_key));
+  }
+}
+
 void process_combo_event(uint16_t combo_index, bool pressed) {
+  if (!pressed) return;
   switch(combo_index) {
-    case UML_AE:
-      if (pressed) {
-        if (unicode_config.input_mode == UNICODE_MODE_MACOS) {
-          tap_code16(UC(0x00FC));
-        }
-        else {
-          tap_code16(RALT(KC_Q));
-        }
-      }
-      break;
-    case UML_UE:
-      if (pressed) {
-        tap_code16(RALT(KC_Y));
-      }
-      break;
-    case UML_OE:
-      if (pressed) {
-        tap_code16(RALT(KC_P));
-      }
-      break;
-    case UML_SE:
-      if (pressed) {
-        tap_code16(RALT(KC_S));
-      }
-      break;
+    case UML_AE: send_umlaut(0x00E4, KC_Q); break; // ä
+    case UML_UE: send_umlaut(0x00FC, KC_Y); break; // ü
+    case UML_OE: send_umlaut(0x00F6, KC_P); break; // ö
+    case UML_SE: send_umlaut(0x00DF, KC_S); break; // ß
   }
 }
 //Default keymap. This can be changed in Via. Use oled.c and encoder.c to change beavior that Via cannot change.
